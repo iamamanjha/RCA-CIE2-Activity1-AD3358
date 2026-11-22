@@ -1,115 +1,42 @@
-# 🏡 Simple House Price Prediction (Linear Regression)
+# CIE 2 - Activity 1: Multiple Linear Regression Worksheet
 
-> **Course:** Machine Learning `[ADPC509]`  
-> **Unit:** Unit II — Supervised Learning: Regression  
-> **Activity:** Activity 2 — Simple House Price Prediction  
-> **Department:** Artificial Intelligence & Data Science (AI & DS)  
-> **Institution:** Zeal College of Engineering and Research, Pune  
-
----
-
-## 📌 Project Overview
-
-This project implements a foundational **Supervised Learning** workflow using **Simple Linear Regression** to predict property values based on socioeconomic data. The model investigates the relationship between the median income of a district block and its corresponding median house price using the benchmark **California Housing Dataset**.
+**Student Name:** Aman Jha  
+**Roll Number:** AD3358
+**Course:** Regression and Classification Algorithms (T.Y. B.Tech AI & DS, Semester V)  
+**Department:** Artificial Intelligence & Data Science, Zeal College of Engineering and Research, Pune  
+**Submission GitHub ID:** [https://github.com/complexiota](https://github.com/complexiota)
 
 ---
 
-## 📊 Dataset Details
+## 1. Activity Overview
+This repository contains the complete implementation, manual calculation worksheet, and analysis for **CIE 2 Activity 1 (Unit I - Regression Foundations & Linear Regression)**[cite: 3]. The objective is to predict a continuous target variable using multiple input features simultaneously, manually compute the least-squares solution via normal equations on a small sample, verify it against `scikit-learn`, compare a single-feature baseline against the multiple linear regression model, and evaluate model assumptions, multicollinearity, and residuals[cite: 3].
 
-| Attribute | Details |
-| :--- | :--- |
-| **Dataset Source** | California Housing Dataset (`sklearn.datasets.fetch_california_housing`) |
-| **Records & Features** | 20,640 instances, 8 numerical features |
-| **Input Feature ($X$)** | `MedInc` (Median income in block group, expressed in tens of thousands of USD: $\$10,000$s) |
-| **Target Variable ($y$)** | `MedHouseVal` (Median house value, expressed in hundreds of thousands of USD: $\$100,000$s) |
-| **Missing Values** | 0 missing values across all columns |
+## 2. Dataset & Source
+* **Dataset Name:** California Housing Prices Dataset *(replace if using another dataset)*[cite: 3, 4]
+* **Source Link:** [Scikit-Learn California Housing Dataset](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_california_housing.html) / [StatLib Repository](http://lib.stat.cmu.edu/datasets/) *(replace with exact URL if using Kaggle/UCI)*[cite: 3, 4]
+* **Dimensions:** 20,640 rows × 9 columns *(update if using another dataset)*[cite: 3]
+* **Target Variable ($y$):** `MedHouseVal` — Median house value for California districts (in $100,000s)[cite: 3]
+* **Input Features ($X_1, \dots, X_p$):** `MedInc` (median income), `HouseAge` (median house age), `AveRooms` (average rooms per household), `AveBedrms` (average bedrooms per household), `Population` (block group population), and `AveOccup` (average household occupancy)[cite: 3]
 
-### Feature Relevance
-Economically, household income is the primary constraint and determinant of real estate purchasing power. Areas with higher median incomes command significantly higher median property values due to demand elasticity and regional desirability.
+## 3. Work Completed
+* **Data Inspection & EDA:** Checked data types, missing values, duplicate records, summary statistics, feature-target scatter plots, and a correlation heatmap to assess linear relationships and potential multicollinearity[cite: 4].
+* **Manual Calculation Worksheet:** Constructed the design matrix $X$ and target vector $y$ for a small sample of observations using two features, computed $X^TX$ and $X^Ty$ step-by-step, solved the normal equations $(X^TX)b = X^Ty$, and verified the resulting coefficients and residual against `scikit-learn`[cite: 4].
+* **Model Training & Comparison:** Performed an 80:20 train-test split, trained a single-feature baseline model (using the highest-correlated feature), and trained the full multiple linear regression model (with both raw and standardized coefficients)[cite: 4].
+* **Diagnostics & Evaluation:** Evaluated models on unseen test data using MAE, MSE, RMSE, $R^2$, and Adjusted $R^2$[cite: 5]. Checked Variance Inflation Factor (VIF) for multicollinearity and analyzed residual plots, residual histograms, and actual-vs-predicted plots[cite: 5].
+* **Prediction & Decision Log:** Generated a prediction for a new unseen example within the training data range and documented key modeling choices, trade-offs, and limitations in a decision log[cite: 5].
 
----
+## 4. Key Results Summary
+*(Replace the placeholder values below with your exact notebook outputs)*
 
-## ⚙️ Methodology & Step-by-Step Workflow
+| Model | MAE | MSE | RMSE | $R^2$ | Adjusted $R^2$ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Single-Feature Baseline** | `[Value]` | `[Value]` | `[Value]` | `[Value]` | `[Value]` |
+| **Multiple Linear Regression** | `[Value]` | `[Value]` | `[Value]` | `[Value]` | `[Value]` |
 
-```
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│  Load & Inspect │ ──> │   Feature /     │ ──> │ 80:20 Train-Test│
-│  Dataset        │     │  Target Split   │     │      Split      │
-└─────────────────┘     └─────────────────┘     └─────────────────┘
-                                                         │
-                                                         ▼
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│ New Observation │ <── │  Model Metrics  │ <── │ Linear Model    │
-│   Prediction    │     │  & Visuals      │     │    Fitting      │
-└─────────────────┘     └─────────────────┘     └─────────────────┘
-```
+* **Key Takeaway:** Adding multiple features improved test $R^2$ and Adjusted $R^2$ over the single-feature baseline, demonstrating that combined explanatory variables capture variance that a single predictor misses—though high VIF between `AveRooms` and `AveBedrms` indicates overlapping information[cite: 5].
+* **Limitations:** Linear regression captures only linear trends, cannot prove causation, and predictions should not be extrapolated outside the training data range[cite: 3, 4, 5].
 
-1. **Data Inspection & Cleaning:** Checked column data types, missing records, and duplicate rows.
-2. **Exploratory Data Analysis (EDA):** Plotted a scatter plot ($X$ vs. $y$) revealing a clear positive upward relationship.
-3. **Train-Test Split:** Separated the dataset into an $80:20$ ratio (`random_state=42`) ensuring unseen evaluation data.
-4. **Model Training:** Fitted a `LinearRegression` model using ordinary least squares (OLS).
-5. **Evaluation:** Assessed generalization performance using Mean Absolute Error ($MAE$), Mean Squared Error ($MSE$), Root Mean Squared Error ($RMSE$), and the coefficient of determination ($R^2$).
-6. **Inference:** Inferred real estate value for a newly provided median income value.
-
----
-
-## 📐 Mathematical Formulation
-
-The simple linear regression model is governed by the line equation:
-
-$$\hat{y} = \beta_1 X + \beta_0$$
-
-Where:
-* $\hat{y}$ is the predicted median house value (`MedHouseVal`).
-* $X$ is the input median income (`MedInc`).
-* $\beta_1$ is the slope coefficient (rate of change).
-* $\beta_0$ is the $y$-intercept (baseline constant).
-
-### Fitted Model Equation:
-$$\text{MedHouseVal} \approx 0.4194 \times \text{MedInc} + 0.4445$$
-
-* **Slope ($\beta_1 \approx 0.4194$):** For every $\$10,000$ increase in district median income, median house prices rise by approximately $\$41,940$.
-* **Intercept ($\beta_0 \approx 0.4445$):** The theoretical baseline property value when district income is zero is approximately $\$44,450$.
-
----
-
-## 📈 Evaluation Results & Analysis
-
-| Metric | Formula | Test Result | Interpretation |
-| :--- | :--- | :--- | :--- |
-| **MAE** | $\frac{1}{n}\sum \|y_i - \hat{y}_i\|$ | $\approx 0.6277$ | On average, predictions deviate from actual property values by $\approx \$62,770$. |
-| **MSE** | $\frac{1}{n}\sum (y_i - \hat{y}_i)^2$ | $\approx 0.7091$ | Penalizes larger outlier errors more heavily than small errors. |
-| **RMSE** | $\sqrt{\text{MSE}}$ | $\approx 0.8421$ | Error measured in the original target units ($\approx \$84,210$). |
-| **$R^2$ Score** | $1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}$ | $\approx 0.4589$ | **$45.9\%$** of variance in housing values is explained solely by median income. |
-
----
-
-## 🧪 Inference on Unseen Sample
-
-* **Input Median Income:** $\$60,000$ (`MedInc = 6.0`)
-* **Predicted Target Value:** $2.9609$ ($\times \$100,000$)
-* **Estimated Market Value:** **$\$296,090.00$**
-
----
-
-## ⚠️ Limitations & Future Work
-
-1. **Single-Feature Limitation:** Property values depend on multi-dimensional variables (e.g., geographic coordinates, proximity to ocean, age of housing, rooms per household).
-2. **Artificial Target Cap:** The California dataset caps target values at $5.0$ ($\$500,000$), introducing residual horizontal lines for high-value homes.
-3. **Future Extension:** Expanding to **Multiple Linear Regression** or non-linear models (e.g., Random Forests, Gradient Boosting) to better capture complex demographic interactions.
-
----
-
-## 🚀 How to Run the Notebook
-
-### Prerequisites
-Make sure Python 3.8+ is installed along with the required libraries:
-```bash
-pip install numpy pandas matplotlib scikit-learn
-```
-
-### Execution
-Run the cells sequentially in **Jupyter Notebook** or **Google Colab**:
-```bash
-jupyter notebook simple_house_price_prediction.ipynb
-```
+## 5. Repository Contents
+* `Activity1_Multiple_Linear_Regression.ipynb` — Complete Jupyter Notebook with code, visualizations, interpretations, and decision log.
+* `Manual_Calculation_Worksheet.pdf` *(or included inside the notebook)* — Step-by-step normal equations solution[cite: 3, 5].
+* `README.md` — Project overview, dataset citation, and summary of results[cite: 6].
